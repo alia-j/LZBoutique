@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LZ boutique | Official 2026 Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-purple: #8B76A5; 
+            --brand-gold: #D4AF37;   
+            --white: #ffffff;
+            --soft-bg: #F9F8FD; 
+            --deep-text: #2D2438;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            margin: 0; padding: 0; 
+            background-color: var(--soft-bg); 
+            color: var(--deep-text);
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--white);
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 2000;
+            box-shadow: 0 4px 20px rgba(139, 118, 165, 0.1);
+            border-bottom: 2px solid var(--brand-gold);
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; }
+        .logo-container img { height: 55px; width: auto; }
+        .brand-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--brand-purple); }
+
+        /* HERO */
+        .hero-section {
+            margin-top: 85px;
+            height: 35vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 0%, #F3F0F8 100%);
+            padding: 20px;
+        }
+        .hero-section img { width: 80px; margin-bottom: 15px; }
+        .hero-section h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--brand-purple); margin: 0; letter-spacing: 3px; font-weight: 700; }
+        .hero-section p { font-size: 0.8rem; letter-spacing: 6px; text-transform: uppercase; margin-top: 10px; color: var(--brand-gold); font-weight: 600; }
+
+        /* DYNAMIC FILTER NAV */
+        .filter-nav {
+            background: var(--white);
+            position: sticky;
+            top: 85px;
+            z-index: 1500;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+        .filter-nav::-webkit-scrollbar { display: none; }
+
+        .filter-btn {
+            text-decoration: none;
+            color: var(--deep-text);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 10px 18px;
+            border: 1px solid #eee;
+            border-radius: 50px;
+            transition: 0.3s;
+            background: #fff;
+            cursor: pointer;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--brand-purple);
+            color: white;
+            border-color: var(--brand-purple);
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+        /* PRODUCT CARDS */
+        .product-card {
+            background: var(--white);
+            margin-bottom: 60px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.06);
+            border: 1px solid #f0f0f0;
+            overflow: hidden;
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden { display: none !important; }
+
+        /* IMAGE BOX & ZOOM */
+        .image-box {
+            position: relative;
+            width: 100%;
+            height: 750px;
+            overflow: hidden;
+            background: #fdfdfd;
+        }
+        .carousel-track { display: flex; height: 100%; transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1); }
+        .slide { min-width: 100%; height: 100%; overflow: hidden; cursor: zoom-in; position: relative; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease-out; }
+        .slide:hover img { transform: scale(2.5); } 
+
+        .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.95); border: 1px solid #eee; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; z-index: 100; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+        .prev-btn { left: 15px; } .next-btn { right: 15px; }
+
+        .details { padding: 45px; text-align: center; }
+        .price { font-family: 'Playfair Display', serif; color: var(--brand-gold); font-size: 1.8rem; margin-bottom: 12px; display: block; }
+        .title { font-family: 'Playfair Display', serif; font-size: 2rem; margin: 0 0 15px 0; color: var(--brand-purple); font-weight: 700; }
+        .specs { display: flex; justify-content: center; gap: 15px; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; flex-wrap: wrap; }
+        .desc { line-height: 1.9; color: #666; font-size: 1rem; margin-bottom: 35px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        .wa-button {
+            display: inline-block;
+            background: var(--brand-purple);
+            color: white;
+            padding: 20px 60px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: 0.4s;
+            border: 1px solid var(--brand-purple);
+        }
+        .wa-button:hover { background: transparent; color: var(--brand-purple); }
+
+        footer { background: var(--deep-text); color: white; padding: 80px 20px; text-align: center; }
+        .footer-logo { width: 90px; margin-bottom: 25px; }
+        .insta-btn { display: inline-block; margin-top: 30px; color: var(--brand-gold); text-decoration: none; border: 1px solid var(--brand-gold); padding: 12px 35px; border-radius: 50px; font-size: 0.75rem; letter-spacing: 2px; font-weight: 600; }
+
+        @media (max-width: 768px) { .image-box { height: 550px; } .filter-nav { justify-content: flex-start; padding-left: 15px; } .hero-section h1 { font-size: 1.8rem; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <img src="https://res.cloudinary.com/drgxwloeu/image/upload/v1776155732/WhatsApp_Image_2026-04-14_at_11.10.45_AM-removebg-preview_ugdd9p.png" alt="LZ boutique">
+        <span class="brand-name">LZ boutique</span>
+    </div>
+</header>
+
+<section class="hero-section">
+    <img src="https://res.cloudinary.com/drgxwloeu/image/upload/v1776155732/WhatsApp_Image_2026-04-14_at_11.10.45_AM-removebg-preview_ugdd9p.png" alt="Logo">
+    <h1>LZ boutique</h1>
+    <p>Style Meets Quality | 2026</p>
+</section>
+
+<!-- FILTER NAVIGATION -->
+<nav class="filter-nav">
+    <button class="filter-btn active" onclick="filterCategory('all', this)">View All</button>
+    <button class="filter-btn" onclick="filterCategory('party', this)">Party Wear</button>
+    <button class="filter-btn" onclick="filterCategory('lawn', this)">Lawn Collection</button>
+    <button class="filter-btn" onclick="filterCategory('daily', this)">Daily Luxe</button>
+</nav>
+
+<div class="container" id="product-container">
+
+    <!-- 1. DOUBLE TONE SHEESHA SILK (PARTY) -->
+    <div class="product-card" data-category="party">
+        <div class="image-box">
+            <button class="nav-btn prev-btn" onclick="moveSlide(0, -1)">&#10094;</button>
+            <button class="nav-btn next-btn" onclick="moveSlide(0, 1)">&#10095;</button>
+            <div class="carousel-track">
+                <div class="slide" onmousemove="zoom(event)"><img src="https://res.cloudinary.com/drgxwloeu/image/upload/v1775985434/WhatsApp_Image_2026-04-11_at_11.11.49_PM_yusr1d.jpg"></div>
+                <div class="slide" onmousemove="zoom(event)"><img src="https://res.cloudinary.com/drgxwloeu/image/upload/v1775985434/WhatsApp_Image_2026-04-11_at_11.11.52_PM_yh4g4u.jpg"></div>
+                <div class="slide" onmousemove="zoom(event)"><img src="https://res.cloudinary.com/drgxwloeu/image/upload/v1775985434/WhatsApp_Image_2026-04-11_at_11.11.51_PM_cv4heo.jpg"></div>
+                <div class="slide" onmousemove="zoom(event)"><img src="https://res.cloudinary.com/drgxwloeu/image/upload/v1775985434/WhatsApp_Image_2026-04-11_at_11.11.50_PM_fwepja.jpg"></div>
+            </div>
+        </div>
+        <div class="details">
+            <span class="price">20.00 KWD</span>
+            <h2 class="title">Double Tone Sheesha Silk</h2>
+            <div class="specs">
+                <span><b>Category:</b> Party Wear</span>
+                <span><b>Fabric:</b> Silk</span>
+            </div>
+            <p class="desc">A stunning masterpiece with boring cutwork and intricate embroidery on both front and back. Paired with a stylish Russian Grip Plazo.</p>
+            <a href="https://wa.me/96567076424?text=Hello, I am interested in the Sheesha Silk Luxury (20 KWD)" class="wa-button">Order via WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- 2. EMBROIDERED LAWN SUIT (LAWN) -->
+    <div class="product-card" data-category="lawn">
+        <div class="image-box">
+            <button class="nav-btn prev-btn" onclick="moveSlide(1, -1)">&#10094;</button>
+            <button class="nav-btn next-btn" onclick="moveSlide(1, 1)">&#10095;</button>
+            <div class="carousel-track">
+                <div class="slide" onmousemove="zoom(event)"><img src="https://res.cloudinary.com/drgxwloeu/image/upload/v1775985720/WhatsApp_Image_2026-04-11_at_11.07.03_PM_maeqlz.jpg"></div>
+                <div class="slide" onmousemove="zoom(event)"><img src="https://res.cloudinary.com/drgxwloeu/image/upload/v1775985720/WhatsApp_Image_2026-04-11_at_11.07.02_PM_lwh246.jpg"></div>
+                <div class="slide" onmousemove="zoom(event)"><img src="https://res.cloudinary.com/drgxwloeu/image/upload/v1775985719/WhatsApp_Image_2026-04-11_at_11.07.04_PM_1_wugodl.jpg"></div>
+                <div class="slide" onmousemove="zoom(event)"><img src="https://res.cloudinary.com/drgxwloeu/image/upload/v1775985719/WhatsApp_Image_2026-04-11_at_11.07.03_PM_1_g1ofde.jpg"></div>
+                <div class="slide" onmousemove="zoom(event)"><img src="https://res.cloudinary.com/drgxwloeu/image/upload/v1775985719/WhatsApp_Image_2026-04-11_at_11.07.04_PM_mxp4ug.jpg"></div>
+            </div>
+        </div>
+        <div class="details">
+            <span class="price">17.50 KWD</span>
+            <h2 class="title">Embroidered Lawn Signature</h2>
+            <div class="specs">
+                <span><b>Category:</b> Lawn Collection</span>
+                <span><b>Fabric:</b> Lawn</span>
+            </div>
+            <p class="desc">Breathable embroidered lawn shirt paired with a weightless chiffon dupatta and stitched cotton trousers.</p>
+            <a href="https://wa.me/96567076424?text=Hello, I am interested in the Embroidered Lawn Suit (17.5 KWD)" class="wa-button">Order via WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- 3. KHAANI PREMIUM LAWN (DAILY) -->
+    <div class="product-card" data-category="daily">
+        <div class="image-box">
+            <div class="carousel-track">
+                <div class="slide" onmousemove="zoom(event)"><img src="https://res.cloudinary.com/drgxwloeu/image/upload/v1775986208/WhatsApp_Image_2026-04-11_at_11.04.03_PM_fapwwt.jpg"></div>
+            </div>
+        </div>
+        <div class="details">
+            <span class="price">13.50 KWD</span>
+            <h2 class="title">Khaani Premium Lawn</h2>
+            <div class="specs">
+                <span><b>Category:</b> Daily Luxe</span>
+                <span><b>Fabric:</b> Digital Lawn</span>
+            </div>
+            <p class="desc">A chic daily look with 4-sided lace detailing on the dupatta and cambric trousers.</p>
+            <a href="https://wa.me/96567076424?text=Hello, I am interested in the Khaani Premium Lawn (13.5 KWD)" class="wa-button">Order via WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- 4. ZAYN PRINTED LAWN SET (DAILY) -->
+    <div class="product-card" data-category="daily">
+        <div class="image-box">
+            <button class="nav-btn prev-btn" onclick="moveSlide(3, -1)">&#10094;</button>
+            <button class="nav-btn next-btn" onclick="moveSlide(3, 1)">&#10095;</button>
+            <div class="carousel-track">
+                <div class="slide" onmousemove="zoom(event)"><img src="https://res.cloudinary.com/drgxwloeu/image/upload/v1775647745/WhatsApp_Image_2026-04-08_at_12.24.31_PM_vmiqom.jpg"></div>
+                <div class="slide" onmousemove="zoom(event)"><img src="https://res.cloudinary.com/drgxwloeu/image/upload/v1775642952/Gemini_Generated_Image_4n2qbn4n2qbn4n2q_oj0q5j.png"></div>
+            </div>
+        </div>
+        <div class="details">
+            <span class="price">8.50 KWD</span>
+            <h2 class="title">Zayn Printed Lawn Set</h2>
+            <div class="specs">
+                <span><b>Category:</b> Daily Luxe</span>
+                <span><b>Fabric:</b> Lawn</span>
+            </div>
+            <p class="desc">Vibrant digital prints on soft lawn fabric with coordinating cotton trousers. Perfect chic 2-piece set.</p>
+            <a href="https://wa.me/96567076424?text=Hello, I am interested in the Zayn Printed Lawn Set (8.5 KWD)" class="wa-button">Order via WhatsApp</a>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <img src="https://res.cloudinary.com/drgxwloeu/image/upload/v1776155732/WhatsApp_Image_2026-04-14_at_11.10.45_AM-removebg-preview_ugdd9p.png" class="footer-logo">
+    <div style="letter-spacing: 5px; font-weight: 200; font-size: 0.8rem; margin-bottom: 20px;">LZ BOUTIQUE | KUWAIT</div>
+    <a href="https://www.instagram.com/lz.boutique_kw?igsh=em9mZDlha3JyNHNi" target="_blank" class="insta-btn">FOLLOW US ON INSTAGRAM</a>
+</footer>
+
+<script>
+    // FILTERING LOGIC
+    function filterCategory(category, btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const products = document.querySelectorAll('.product-card');
+        products.forEach(product => {
+            if (category === 'all' || product.getAttribute('data-category') === category) {
+                product.classList.remove('hidden');
+            } else {
+                product.classList.add('hidden');
+            }
+        });
+    }
+
+    // CAROUSEL LOGIC
+    let pos = [0, 0, 0, 0];
+    function moveSlide(idx, step) {
+        const tracks = document.querySelectorAll('.carousel-track');
+        const slides = tracks[idx].querySelectorAll('.slide');
+        pos[idx] = (pos[idx] + step + slides.length) % slides.length;
+        tracks[idx].style.transform = `translateX(-${pos[idx] * 100}%)`;
+    }
+
+    // ZOOM LOGIC
+    function zoom(e) {
+        const slide = e.currentTarget;
+        const img = slide.querySelector('img');
+        const rect = slide.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        img.style.transformOrigin = `${x}px ${y}px`;
+    }
+</script>
+
+</body>
+</html>
